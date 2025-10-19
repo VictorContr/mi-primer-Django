@@ -1,0 +1,40 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block content %}
+<div class="post-detail-content">
+    <h1 style="font-family: var(--font-heading);">Ponte en Contacto</h1>
+    <p>
+        ¿Tienes alguna pregunta, sugerencia o simplemente quieres saludar? No dudes en enviarme un mensaje a través del formulario o por correo electrónico.
+    </p>
+    <hr style="margin: 20px 0;">
+    
+    <form action="" method="POST">
+        {% csrf_token %} <div style="margin-bottom: 15px;">
+            <label for="name" style="display: block; margin-bottom: 5px;">Tu Nombre:</label>
+            <input type="text" id="name" name="name" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label for="email" style="display: block; margin-bottom: 5px;">Tu Correo Electrónico:</label>
+            <input type="email" id="email" name="email" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="message" style="display: block; margin-bottom: 5px;">Mensaje:</label>
+            <textarea id="message" name="message" rows="6" required style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc;"></textarea>
+        </div>
+
+        <button type="submit" class="read-more-btn">Enviar Mensaje</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block sidebar %}
+    <div class="sidebar-widget">
+        <h3>Otros Métodos de Contacto</h3>
+        <p><strong>Email:</strong><br> victorinox@example.com</p>
+        <p><strong>Redes Sociales:</strong><br> Puedes encontrarme en LinkedIn y Twitter.</p>
+    </div>
+    {{ block.super }} {% endblock sidebar %}

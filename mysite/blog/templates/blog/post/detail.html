@@ -1,0 +1,15 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+    <article class="post-detail-content">
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">
+            Publicado por {{ post.author }} el {{ post.publish|date:"d F, Y" }}
+        </p>
+        <div class="post-body">
+            {{ post.body|linebreaks }}
+        </div>
+        <a href="{% url 'blog:lista_posts' %}" class="read-more-btn" style="margin-top: 20px;">&larr; Volver al blog</a>    </article>
+{% endblock %}

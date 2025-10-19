@@ -1,0 +1,24 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Mi Blog Profesional{% endblock %}
+
+{% block content %}
+    <h1 style="font-family: var(--font-heading); margin-bottom: 20px;">Últimas Publicaciones</h1>
+    
+    {% for post in posts %}
+        <article class="post-card">
+            <div class="post-content">
+                <h2>
+                    <a href="{% url 'blog:detalle_post' post.id %}">{{ post.title }}</a>
+                </h2>
+                <p class="post-meta">
+                    Publicado por {{ post.author }} el {{ post.publish|date:"d F, Y" }}
+                </p>
+                <p>{{ post.body|truncatewords:40|linebreaks }}</p>
+                <a href="{% url 'blog:detalle_post' post.id %}" class="read-more-btn">Leer Más &rarr;</a>
+            </div>
+        </article>
+    {% empty %}
+        <p>Aún no hay publicaciones en el blog.</p>
+    {% endfor %}
+{% endblock %}
